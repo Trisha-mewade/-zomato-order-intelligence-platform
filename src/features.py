@@ -1,6 +1,7 @@
 
 import numpy as np
 import pandas as pd
+from pathlib import Path
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
@@ -53,8 +54,10 @@ def build_features(df, freq_counts):
     df = df.copy()
 
     # 1. Join restaurant information
-    restaurants = pd.read_csv("data/restaurants.csv")
-
+    project_root = Path(__file__).resolve().parent.parent
+    restaurants_path = project_root / "data" / "restaurants.csv"
+    restaurants = pd.read_csv(restaurants_path)
+    
     df = df.merge(
         restaurants,
         on="restaurant_id",
