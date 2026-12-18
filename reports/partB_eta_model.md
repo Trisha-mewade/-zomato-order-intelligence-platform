@@ -156,3 +156,100 @@ The expanded search results are used as the final Task 4 results.
 Among the three regularized models, Lasso achieved the lowest mean cross-validation RMSE. It also reduced eight coefficients to exactly zero, demonstrating its feature-selection effect.
 
 These results are based on training data cross-validation only. The test dataset was not used for model selection or evaluation in this task.
+
+
+## Task 5: Tree-Based Regression Models
+
+### Objective
+
+Random Forest and XGBoost regression models were evaluated to study whether tree-based methods could improve delivery-time prediction.
+
+The experiments also compare Random Forest out-of-bag performance with validation performance, identify important features, and use early stopping for XGBoost.
+
+### Experimental Setup
+
+- The training dataset contained 9,568 rows.
+- A fixed 80/20 validation split was created using `random_state=42`.
+- Model-fitting data: 7,654 rows.
+- Validation data: 1,914 rows.
+- The shared function `create_eta_validation_split()` in `src/validation.py` was used to create the split.
+- Both models used the same fitting and validation rows.
+- Restaurant frequency counts were calculated from training data only.
+- Feature engineering was applied before preprocessing.
+- Preprocessing was fitted only on the 80% model-fitting portion.
+- Tree-based models used full one-hot encoding.
+
+### Random Forest Results
+
+A Random Forest Regressor with 500 trees was trained. Out-of-bag scoring was enabled.
+
+| Metric | Result |
+|---|---:|
+| OOB R² | 0.8090 |
+| Validation R² | 0.8034 |
+| Validation RMSE | 6.3438 minutes |
+
+The OOB R² and validation R² were close, with a difference of approximately 0.0056. This indicates that the internal out-of-bag estimate was reasonably consistent with performance on the separate validation set.
+
+### Random Forest Feature Importance
+
+Two methods were used to identify the five most important features.
+
+**1. Impurity-based importance**
+
+| Feature | Importance |
+|---|---:|
+| `numeric__distance_km` | 0.632326 |
+| `numeric__avg_prep_min` | 0.129366 |
+| `numeric__distance_rain_interaction` | 0.055952 |
+| `numeric__order_value_inr` | 0.022630 |
+| `categorical__weather_clear` | 0.016088 |
+
+**2. Permutation importance**
+
+Permutation importance was calculated on the validation dataset using negative RMSE as the scoring metric. Each feature was shuffled 10 times.
+
+| Feature | Mean importance |
+|---|---:|
+| `numeric__distance_km` | 9.618060 |
+| `numeric__avg_prep_min` | 2.687998 |
+| `numeric__distance_rain_interaction` | 1.324843 |
+| `categorical__weather_clear` | 0.339024 |
+| `categorical__weather_heavy_rain` | 0.237765 |
+
+**Why the rankings differ**
+
+Impurity importance measures how much a feature contributes to reducing errors within the decision trees. Permutation importance measures how much validation performance worsens when a feature's values are shuffled. Since they measure different aspects of feature contribution, their rankings can differ.
+
+Both methods identified delivery distance, historical average preparation time, and the distance-rain interaction as the three leading features.
+
+### XGBoost Results
+
+XGBoost was trained using the same fitting and validation split.
+
+Early stopping was enabled with a patience of 50 rounds. The validation dataset was used to monitor performance during training.
+
+| Metric | Result |
+|---|---:|
+| Best iteration | 103 |
+| Validation RMSE | 6.1634 minutes |
+| Validation R² | 0.8144 |
+
+The model stopped adding useful trees after the validation performance stopped improving for the specified patience period.
+
+### Model Comparison
+
+| Model | Validation RMSE (minutes) | Validation R² |
+|---|---:|---:|
+| Random Forest | 6.3438 | 0.8034 |
+| XGBoost | 6.1634 | 0.8144 |
+
+XGBoost achieved a lower validation RMSE and a higher validation R² than Random Forest in this experiment.
+
+### Conclusion
+
+Both tree-based models achieved strong validation performance. XGBoost performed slightly better than Random Forest on the shared validation split, with a validation RMSE of 6.1634 minutes.
+
+Distance and historical average preparation time were the most influential features across both Random Forest importance methods.
+
+The validation split will be reused in Task 6 for consistent model comparison. The test dataset was not loaded or evaluated during Task 5, so no test-set result is claimed here.
