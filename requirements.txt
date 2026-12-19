@@ -3,5 +3,9 @@ numpy
 matplotlib
 seaborn
 scipy
-scikit-learn
+scikit-learn==1.7.2
 jupyter
+imbalanced-learn==0.14.2
+shap==0.49.1
+xgboost==2.1.4
+torch==2.14.1
