@@ -57,3 +57,13 @@ The serving pipeline must use the same feature engineering and preprocessing ste
 
 Neither prep_time_min nor rider_load is required as an ETA serving input.
 
+## Stage 2: Cancellation-risk feature availability
+
+| Feature | Decision | Reason |
+|---|---|---|
+| refund_issued | Excluded | It is a post-order outcome and is directly linked to cancellation in the generated data. |
+| delivery_time_min | Excluded | Actual delivery duration is not available when the order is placed. |
+| prep_time_min | Excluded | Actual preparation duration is not assumed to be available at the prediction time. |
+| rider_load | Excluded | Its availability at the prediction time has not been established. |
+
+The cancellation model uses only information available at order time.
