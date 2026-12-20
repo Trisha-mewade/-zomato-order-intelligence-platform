@@ -1,0 +1,3 @@
+prompt,accuracy,invalid_output_rate,total_tickets,invalid_outputs
+zero_shot,0.32,0.0,100,0
+few_shot,0.78,0.0,100,0

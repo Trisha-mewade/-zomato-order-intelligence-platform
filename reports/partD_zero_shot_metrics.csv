@@ -1,0 +1,7 @@
+category,precision,recall
+refund,1.0,0.07692307692307693
+wrong_item,0.23376623376623376,1.0
+payment_failure,0.47058823529411764,0.34782608695652173
+food_quality,0.0,0.0
+account,1.0,0.38461538461538464
+delivery_delay,0.0,0.0

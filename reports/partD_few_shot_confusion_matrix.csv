@@ -1,0 +1,7 @@
+Actual,refund,wrong_item,payment_failure,food_quality,account,delivery_delay
+refund,12,0,1,0,0,0
+wrong_item,0,18,0,0,0,0
+payment_failure,0,0,23,0,0,0
+food_quality,0,13,0,2,0,0
+account,0,0,7,0,5,1
+delivery_delay,0,0,0,0,0,18
