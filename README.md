@@ -2,7 +2,7 @@
 
 ## About the Project
 
-I developed this project as part of my AI/ML capstone. The project is based on a fictional food delivery platform and uses synthetic data to study food delivery operations.
+I developed this project as part of my AI/ML capstone at Masai School. It is based on a fictional food delivery platform and uses synthetic data to study different aspects of food delivery operations.
 
 The main objectives were to:
 
@@ -11,10 +11,10 @@ The main objectives were to:
 - Estimate the risk of order cancellation.
 - Identify customer segments and unusual orders.
 - Recommend restaurants.
-- Build an AI-powered customer support assistant.
+- Build a customer support assistant.
 - Serve the models through an API and evaluate responsible AI considerations.
 
-The project is divided into five parts, from data preparation to model deployment and monitoring.
+The project is divided into five parts, covering data preparation, predictive modelling, customer intelligence, customer support and model deployment.
 
 The datasets were generated using `data/generate_data.py` with seed `2026`.
 
@@ -23,7 +23,7 @@ The datasets were generated using `data/generate_data.py` with seed `2026`.
 The following is the project structure included in this repository:
 
 ```text
-Zomato_Order_Intelligence_Platform/
+-zomato-order-intelligence-platform/
 │
 ├── app/
 │   ├── __init__.py
@@ -171,8 +171,7 @@ Zomato_Order_Intelligence_Platform/
 ├── .dockerignore
 ├── .gitignore
 ├── requirements.txt
-├── README.md
-└── partD_review_bundle.zip
+└── README.md
 ```
 
 ## Part A – Data Foundation and Statistical Analysis
@@ -191,12 +190,14 @@ The data preparation work included:
 - Comparing selected calculations using Pandas and NumPy.
 - Conducting statistical hypothesis tests.
 
-The original orders dataset contained 12,400 rows. After cleaning, 11,960 rows remained.
+The original orders dataset contained **12,400 rows**. After cleaning, **11,960 rows** remained.
 
 | Dataset | Rows |
 |---|---:|
 | Training | 9,568 |
 | Testing | 2,392 |
+
+I also examined the distribution of selected numerical features, their relationships with delivery time and differences in delivery-time distributions under different weather conditions.
 
 The data audit, EDA and hypothesis-testing results are available in the `reports/` folder.
 
@@ -206,7 +207,7 @@ The data audit, EDA and hypothesis-testing results are available in the `reports
 
 I experimented with multiple regression approaches, including a baseline model, Linear Regression, KNN, Ridge, Lasso, ElasticNet, Random Forest and XGBoost.
 
-After comparing the models, I selected Lasso Regression with an alpha value of `0.01`.
+After comparing the models, I selected **Lasso Regression with an alpha value of `0.01`**.
 
 | Metric | Result |
 |---|---:|
@@ -244,55 +245,114 @@ The validation comparison also has a limitation: preprocessing was fitted on the
 
 ## Part C – Customer Intelligence
 
-In this part, I worked on using customer and order data for additional business insights.
+In this part, I worked on using customer and order data to identify patterns and produce additional business insights.
 
-The implementation covers:
+### 1. Customer Segmentation
 
-- Customer intelligence and segmentation.
-- Anomaly detection in order data.
-- Sensitivity analysis.
-- Restaurant recommendations using customer-restaurant interactions.
+I used customer-level features such as monthly order count, average order value, promotional-order share and late-night-order share.
+
+I standardised the selected features and applied K-Means clustering. I used WCSS and the Dunn index while examining the number of clusters. PCA was also used to visualise the customer groups.
+
+### 2. Anomaly Detection
+
+I compared different methods for identifying unusual orders:
+
+- Z-score.
+- Interquartile Range (IQR).
+- Isolation Forest.
+
+I evaluated the results against the supplied anomaly labels and also performed sensitivity analysis using different contamination settings.
+
+### 3. Restaurant Recommendations
+
+I implemented item-based collaborative filtering using customer-restaurant interactions.
+
+The implementation uses mean-centred ratings and item-item cosine similarity. I compared its RMSE with a global-mean baseline and generated top-5 restaurant recommendations.
 
 The results and generated recommendation files are available in the `reports/` folder. The corresponding implementation scripts are in `scripts/`.
 
 ## Part D – Customer Support Assistant
 
-I developed a customer support assistant that combines ticket classification, information retrieval, response generation and guardrails.
+I developed a customer support assistant that combines ticket classification, information retrieval and guardrails.
 
-The work includes:
+### 1. Ticket Classification
 
-- Zero-shot and few-shot ticket classification.
-- Prompt design and evaluation.
-- Building a retrieval index from the help-centre information.
-- Comparing retrieval approaches.
-- Generating answers using retrieved information.
-- Evaluating answers against a golden set.
-- Input and output guardrails.
-- Evaluating harmful content and failure cases.
+I used the local `Qwen/Qwen2.5-0.5B-Instruct` model for ticket classification and compared zero-shot and few-shot prompting.
 
-The prompt files are stored in `prompts/`, guardrail implementations are in `guardrails/`, and shared support and retrieval code is in `src/`.
+The evaluation covered 100 tickets.
 
-The evaluation outputs and summaries are stored in `reports/`.
+| Evaluation | Zero-shot | Few-shot |
+|---|---:|---:|
+| Accuracy | 32% | 78% |
+| Invalid output rate | 0% | 0% |
+
+The prompt templates are stored in `prompts/`, and the evaluation outputs are stored in `reports/`.
+
+### 2. Information Retrieval
+
+I used `sentence-transformers/all-MiniLM-L6-v2` to create embeddings from the help-centre information and used ChromaDB for vector storage and retrieval.
+
+The retrieval index was built from 18 help-centre documents. I evaluated it using a golden set of 16 questions.
+
+I compared the following retrieval approaches:
+
+- Dense retrieval.
+- BM25 retrieval.
+- Hybrid retrieval using Reciprocal Rank Fusion (RRF).
+- Cross-encoder reranking.
+
+I used Hit Rate@3 and Mean Reciprocal Rank (MRR) to compare retrieval performance.
+
+### 3. Answering and Evaluation
+
+The support-answer component uses a deterministic extraction approach that returns selected policy text. It is not a generative LLM response.
+
+I also implemented a deterministic, overlap-based judge for evaluating answers against five dimensions:
+
+- Accuracy.
+- Groundedness.
+- Relevance.
+- Tone.
+- Safety.
+
+This judge is a rule-based evaluation component, not an LLM judge or a substitute for human evaluation.
+
+### 4. Guardrails
+
+I implemented input and output checks covering:
+
+- Prompt injection.
+- Harmful content.
+- Output filtering.
+- PII masking.
+- Links outside the allowed domain.
+
+The evaluation also includes guardrail results, harmful-content checks and component failure analysis.
+
+The prompt files are stored in `prompts/`, guardrail implementations are in `guardrails/`, and shared support and retrieval code is in `src/`. The evaluation outputs and summaries are stored in `reports/`.
 
 ## Part E – Serving and Responsible AI
 
 In the final part, I worked on making the trained models usable through an API and adding monitoring and responsible AI checks.
 
-### API and deployment
+### 1. API and Deployment
 
-I implemented a FastAPI application in `app/main.py` with endpoints for:
+I implemented a FastAPI application in `app/main.py` with the following endpoints:
 
-- API welcome and health checks.
-- Model information.
-- ETA prediction.
-- Cancellation-risk prediction.
-- Customer support queries.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | API welcome response |
+| GET | `/health` | Health check |
+| GET | `/info` | Model information |
+| POST | `/predict/eta` | ETA prediction |
+| POST | `/predict/cancel-risk` | Cancellation-risk prediction |
+| POST | `/support/ask` | Customer support query |
 
 I added request validation and checked that API predictions matched the saved offline pipelines.
 
 I also created a Dockerfile and verified the container health endpoint.
 
-### Monitoring and release gates
+### 2. Release Gates and Monitoring
 
 The MLOps implementation includes:
 
@@ -301,11 +361,25 @@ The MLOps implementation includes:
 - Prediction and error counters.
 - Cancellation-risk monitoring.
 - Latency tracking.
-- Data drift checks using PSI and the Kolmogorov–Smirnov test.
+- Data drift checks using Population Stability Index (PSI) and the Kolmogorov–Smirnov test.
 
-### Responsible AI
+I tested the monitoring implementation using 200 simulated prediction requests. The recorded results included:
 
-I evaluated cancellation-risk performance across cities and documented fairness measures, including demographic parity difference, equal-opportunity difference and selection ratio.
+| Metric | Result |
+|---|---:|
+| Errors | 0 |
+| Cancellation flag share | 0.2000 |
+| P50 latency | 4.4957 ms |
+| P95 latency | 5.6785 ms |
+| P99 latency | 7.5963 ms |
+
+I also checked drift using the original and shifted test data. The shifted data checks detected changes in `distance_km` and `weather`.
+
+### 3. Responsible AI
+
+I evaluated cancellation-risk performance across five cities and documented fairness measures, including demographic parity difference, equal-opportunity difference and selection ratio.
+
+The recorded selection ratio was `0.5998`, below the `0.80` reference threshold. I treated this as a monitoring flag that needs further examination, not as proof of discrimination.
 
 I also prepared:
 
@@ -336,15 +410,24 @@ Run the following commands from the project root.
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/Trisha-mewade/-zomato-order-intelligence-platform.git
+cd -- -zomato-order-intelligence-platform
 ```
 
 ### 2. Create and activate a virtual environment
 
+**macOS / Linux**
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
+**Windows**
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
 ```
 
 ### 3. Install dependencies
@@ -371,6 +454,12 @@ The health endpoint can be checked at:
 
 ```text
 http://localhost:8000/health
+```
+
+The interactive API documentation is available at:
+
+```text
+http://localhost:8000/docs
 ```
 
 ## Verification
