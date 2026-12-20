@@ -42,11 +42,11 @@ The following table reports the size and means of all four original, unscaled be
 PCA was fitted on all four standardised behavioural features.
 
 | Component | Explained variance ratio | Cumulative explained variance |
-| --- | --- | --- |
-| PC1 | 0.5341 | 0.5341 |
-| PC2 | 0.4046 | 0.9387 |
-| PC3 | 0.0337 | 0.9724 |
-| PC4 | 0.0276 | 1.0000 |
+|---|---:|---:|
+| PC1 | 0.534105 | 0.534105 |
+| PC2 | 0.404573 | 0.938679 |
+| PC3 | 0.033699 | 0.972378 |
+| PC4 | 0.027622 | 1.000000 |
 
 The number of principal components needed to retain at least 95% of the variance is **3**.
 
