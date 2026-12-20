@@ -353,3 +353,4 @@ This exposed the test set during the earlier model-selection process.
 The corrected procedure uses training/validation data only.
 The earlier exposure cannot be reversed, so the test set must not
 be described as an untouched final evaluation set.
+The final train-test PR-AUC comparison and train-test gap calculation were not repeated in the corrected validation-based evaluation. Therefore, these results are not reported.
