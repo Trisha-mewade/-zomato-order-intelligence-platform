@@ -2,57 +2,87 @@
 
 ## About the Project
 
-This project is based on a fictional food delivery platform. The aim is to use data science and machine learning to understand food delivery operations and build features for delivery-time prediction, cancellation-risk prediction, customer intelligence and customer support.
+I developed this project as part of my AI/ML capstone. The project is based on a fictional food delivery platform and uses synthetic data to study food delivery operations.
 
-The project uses synthetic datasets generated through the provided `data/generate_data.py` script with seed `2026`. The generator has not been modified.
+The main objectives were to:
 
-The project is divided into five parts, covering data preparation, predictive modelling, customer intelligence, customer support and deployment.
+- Analyse and prepare order data.
+- Predict food delivery time.
+- Estimate the risk of order cancellation.
+- Identify customer segments and unusual orders.
+- Recommend restaurants.
+- Build an AI-powered customer support assistant.
+- Serve the models through an API and evaluate responsible AI considerations.
+
+The project is divided into five parts, from data preparation to model deployment and monitoring.
+
+The datasets were generated using `data/generate_data.py` with seed `2026`.
 
 ## Project Structure
 
-The following is the current structure of the repository.
+The following is the project structure included in this repository:
 
 ```text
-Zomato Order Intelligence Platform/
+Zomato_Order_Intelligence_Platform/
 │
-├── app/                              # Application folder (not implemented yet)
-│
-├── chroma_store/                     # Local vector-store directory
+├── app/
+│   ├── __init__.py
+│   └── main.py
 │
 ├── data/
-│   ├── anomaly_truth.csv
-│   ├── customers.csv
 │   ├── generate_data.py
-│   ├── golden_set.json
-│   ├── help_center.json
-│   ├── interactions.csv
 │   ├── orders.csv
 │   ├── restaurants.csv
-│   ├── test.csv
-│   ├── test_imputed.csv
+│   ├── customers.csv
+│   ├── interactions.csv
 │   ├── tickets.csv
+│   ├── anomaly_truth.csv
+│   ├── help_center.json
+│   ├── golden_set.json
+│   ├── oos_questions.json
 │   ├── train.csv
-│   └── train_imputed.csv
+│   ├── test.csv
+│   ├── train_imputed.csv
+│   └── test_imputed.csv
 │
-├── docs/                             # Documentation folder (currently empty)
+├── docs/
+│   ├── decisions.md
+│   ├── human_oversight_policy.md
+│   ├── model_card_eta.md
+│   ├── model_card_cancel_risk.md
+│   └── verification_log.md
 │
 ├── experiments/
 │   └── experiment_log.csv
 │
-├── guardrails/                       # Guardrail implementation (currently empty)
+├── guardrails/
+│   ├── input_guard.py
+│   └── output_guard.py
 │
-├── logs/                             # Runtime logs directory
-│
-├── mlops/                            # MLOps implementation (currently empty)
+├── mlops/
+│   ├── __init__.py
+│   ├── drift.py
+│   ├── fairness.py
+│   ├── model_card_metrics.py
+│   ├── monitoring.py
+│   ├── oversight_bands.py
+│   └── pipeline_gates.py
 │
 ├── models/
-│   ├── cancel_mlp.pt
-│   ├── cancel_mlp_final.pt
+│   ├── eta_pipeline.joblib
 │   ├── cancel_pipeline.joblib
 │   ├── cancel_threshold.json
-│   └── eta_pipeline.joblib
+│   ├── cancel_mlp.pt
+│   ├── cancel_mlp_final.pt
+│   └── backup_before_migration/
+│       ├── eta_pipeline.joblib
+│       └── cancel_pipeline.joblib
 │
-├── prompts/                          # Support assistant prompts (currently empty)
+├── prompts/
+│   ├── judge_rubric.txt
+│   ├── rag_answer.txt
+│   ├── triage_few_shot.txt
+│   └── triage_zero_shot.txt
 │
 ├── reports/
 │   ├── city_late_orders.csv
@@ -65,9 +95,38 @@ Zomato Order Intelligence Platform/
 │   ├── partB_cancel_risk.md
 │   ├── partB_eta_model.md
 │   ├── partB_feature_leakage_register.md
-│   └── partB_neural_challenger.md
+│   ├── partB_neural_challenger.md
+│   ├── partC_anomaly_detection_results.csv
+│   ├── partC_customer_intelligence.md
+│   ├── partC_recommendations.csv
+│   ├── partC_recommender_metrics.csv
+│   ├── partC_sensitivity_results.csv
+│   ├── partD_component_failure_analysis.csv
+│   ├── partD_few_shot_confusion_matrix.csv
+│   ├── partD_few_shot_metrics.csv
+│   ├── partD_few_shot_predictions.csv
+│   ├── partD_golden_answers.csv
+│   ├── partD_guardrail_scores.csv
+│   ├── partD_harmful_content_results.csv
+│   ├── partD_human_grading.csv
+│   ├── partD_input_guard_metrics.csv
+│   ├── partD_input_guard_results.csv
+│   ├── partD_judge_scores.csv
+│   ├── partD_judge_scores.json
+│   ├── partD_output_guard_results.csv
+│   ├── partD_retrieval_metrics.csv
+│   ├── partD_retrieval_ranks.csv
+│   ├── partD_support_assistant.md
+│   ├── partD_task1_summary.csv
+│   ├── partD_task6_summary.md
+│   ├── partD_threshold_sweep.csv
+│   ├── partD_zero_shot_confusion_matrix.csv
+│   ├── partD_zero_shot_metrics.csv
+│   ├── partD_zero_shot_predictions.csv
+│   └── partE_serving_and_responsible_ai.md
 │
 ├── scripts/
+│   ├── migrate_models.py
 │   ├── partA_clean_and_audit.py
 │   ├── partA_eda.py
 │   ├── partA_hypothesis_testing.py
@@ -83,6 +142,15 @@ Zomato Order Intelligence Platform/
 │   ├── partB_eta_residual_analysis.py
 │   ├── partB_eta_tree_models.py
 │   ├── partB_neural_challenger.py
+│   ├── partC_anomaly_detection.py
+│   ├── partC_customer_intelligence.py
+│   ├── partC_sensitivity_analysis.py
+│   ├── partC_task5_recommender.py
+│   ├── partD_build_index.py
+│   ├── partD_compare_retrievers.py
+│   ├── partD_task1_triage.py
+│   ├── partD_task4_guardrail.py
+│   ├── partD_task6_evaluation.py
 │   ├── task13_validation_check.py
 │   └── test_partB_preprocessing.py
 │
@@ -90,78 +158,55 @@ Zomato Order Intelligence Platform/
 │   ├── __init__.py
 │   ├── cleaning.py
 │   ├── features.py
+│   ├── retrieval_utils.py
+│   ├── support_service.py
 │   └── validation.py
 │
-├── tests/                            # Additional tests (currently empty)
+├── tests/
+│   ├── __init__.py
+│   ├── api_checks.py
+│   └── monitoring_checks.py
 │
+├── Dockerfile
 ├── .dockerignore
 ├── .gitignore
-├── Dockerfile
+├── requirements.txt
 ├── README.md
-└── requirements.txt
+└── partD_review_bundle.zip
 ```
 
-The `.git`, `.venv`, Python cache folders and operating-system files are not included in this structure.
+## Part A – Data Foundation and Statistical Analysis
 
-## Dataset
+I started by understanding the generated datasets and checking their quality before building any models.
 
-The main dataset is `orders.csv`. It contains order information such as customer ID, restaurant ID, city, order value, delivery distance, preparation time, weather, delivery time and cancellation status.
+The data preparation work included:
 
-Other datasets include:
+- Checking missing values, duplicate records and invalid values.
+- Standardising text fields and correcting data types.
+- Removing duplicate and impossible records.
+- Detecting outliers and handling missing values.
+- Creating training and testing datasets.
+- Combining order, customer and restaurant information for analysis.
+- Performing exploratory data analysis.
+- Comparing selected calculations using Pandas and NumPy.
+- Conducting statistical hypothesis tests.
 
-- `restaurants.csv` – Restaurant information.
-- `customers.csv` – Customer information.
-- `interactions.csv` – Customer and restaurant ratings.
-- `tickets.csv` – Customer support tickets.
-- `anomaly_truth.csv` – Ground-truth IDs for anomalous orders.
-- `help_center.json` – Customer support information.
-- `golden_set.json` – Questions and expected documents for retrieval evaluation.
-
-The `train.csv` and `test.csv` files are created during data preparation. The imputed versions are also stored in the `data/` folder.
-
-## Work Completed
-
-### Part A – Data Foundation and Statistical Analysis
-
-Part A is completed. It focused on cleaning the data, checking its quality and understanding the dataset before modelling.
-
-Work completed:
-
-- Removed duplicate and invalid records.
-- Standardised text values and corrected data types.
-- Handled missing values and performed imputation.
-- Created training and testing datasets.
-- Detected outliers.
-- Combined order, customer and restaurant data.
-- Performed exploratory data analysis.
-- Compared selected calculations using Pandas and NumPy.
-- Conducted statistical hypothesis tests.
-
-The original dataset contained 12,400 rows. After cleaning, 11,960 rows remained.
+The original orders dataset contained 12,400 rows. After cleaning, 11,960 rows remained.
 
 | Dataset | Rows |
 |---|---:|
 | Training | 9,568 |
 | Testing | 2,392 |
 
-The detailed results are available in the `reports/` folder.
+The data audit, EDA and hypothesis-testing results are available in the `reports/` folder.
 
-### Part B – Predictive Modelling
+## Part B – Predictive Modelling
 
-#### 1. ETA Regression
+### 1. ETA Prediction
 
-The ETA regression work is completed.
+I experimented with multiple regression approaches, including a baseline model, Linear Regression, KNN, Ridge, Lasso, ElasticNet, Random Forest and XGBoost.
 
-Models and techniques used:
-
-- Mean-based baseline.
-- Linear Regression and KNN Regression.
-- Ridge, Lasso and ElasticNet.
-- Random Forest and XGBoost.
-- Cross-validation and experiment comparison.
-- Residual and segment analysis.
-
-The selected model is Lasso Regression with an alpha value of `0.01`.
+After comparing the models, I selected Lasso Regression with an alpha value of `0.01`.
 
 | Metric | Result |
 |---|---:|
@@ -171,156 +216,207 @@ The selected model is Lasso Regression with an alpha value of `0.01`.
 | Test R² | 0.8283 |
 | RMSE reduction | 58.57% |
 
-The RMSE reduction is above the assignment target of 30%.
+The final RMSE reduction was above the assignment target of 30%.
 
-The trained pipeline is saved as `models/eta_pipeline.joblib`. Final test predictions are stored in `reports/eta_test_predictions.csv`.
+The trained pipeline is saved as `models/eta_pipeline.joblib`, and the final test predictions are saved in `reports/eta_test_predictions.csv`.
 
-Detailed results are available in:
+### 2. Cancellation-Risk Prediction
 
-- `reports/partB_eta_model.md`
-- `reports/partB_feature_leakage_register.md`
+I built a cancellation-risk classification pipeline and compared classification performance using metrics such as PR-AUC, precision and recall.
 
-The final ETA test evaluation has already been performed. The test set should not be reused for further model selection.
+I also considered the different costs of false positives and false negatives when selecting the decision threshold.
 
-#### 2. Cancellation-Risk Classification
+The selected threshold is `0.11`, stored in `models/cancel_threshold.json`. The trained pipeline is saved as `models/cancel_pipeline.joblib`.
 
-The cancellation-risk classification work has been implemented and evaluated.
+One limitation is that an earlier version of the work used test PR-AUC during a model-selection step. I corrected the selection process to use a validation split from the training data. However, the earlier test-set exposure cannot be reversed, so the test set is not an untouched final holdout.
 
-It includes:
+### 3. Neural-Network Challenger
 
-- Classification feature preparation.
-- Model training and evaluation.
-- Handling class imbalance.
-- Comparing classification metrics.
-- Selecting a decision threshold using training out-of-fold predictions.
-- Comparing false-positive and false-negative errors and operating costs.
+I also developed a Multilayer Perceptron using PyTorch and compared it with the Logistic Regression cancellation model.
 
-The saved model pipeline is `models/cancel_pipeline.joblib`. The selected decision threshold is stored in `models/cancel_threshold.json`.
+The MLP used two hidden layers, an Adam optimiser, weighted binary cross-entropy loss and validation-based model selection.
 
-The results are documented in `reports/partB_cancel_risk.md`.
+The comparison showed that Logistic Regression performed better in PR-AUC, accuracy and operating cost. The MLP achieved higher recall but also produced more false positives.
 
-**Methodology note:** An earlier version of Task 13 used test PR-AUC for pruning selection. This was corrected to use a validation split from the training data. However, the earlier test-set exposure cannot be reversed, so the test set is not an untouched final holdout. This limitation is disclosed in the report.
+The neural-network models are saved in the `models/` folder.
 
-#### 3. Neural-Network Challenger
+The validation comparison also has a limitation: preprocessing was fitted on the complete training dataset, including validation rows. This is disclosed in the modelling report.
 
-A Multilayer Perceptron (MLP) was developed using PyTorch and compared with the Stage 2 Logistic Regression model.
+## Part C – Customer Intelligence
 
-The implementation includes:
+In this part, I worked on using customer and order data for additional business insights.
 
-- A neural network with two hidden layers.
-- Adam optimiser.
-- Weighted binary cross-entropy loss.
-- Mini-batch training.
-- Validation-based model selection and early stopping.
-- Saving and reloading the best model.
-- Retraining on the complete training dataset.
-- Comparison using classification metrics and operating cost.
+The implementation covers:
 
-In the validation comparison, Logistic Regression performed better in PR-AUC, accuracy and operating cost. The MLP achieved higher recall but also produced many more false positives.
+- Customer intelligence and segmentation.
+- Anomaly detection in order data.
+- Sensitivity analysis.
+- Restaurant recommendations using customer-restaurant interactions.
 
-The model files are:
+The results and generated recommendation files are available in the `reports/` folder. The corresponding implementation scripts are in `scripts/`.
 
-- `models/cancel_mlp.pt`
-- `models/cancel_mlp_final.pt`
+## Part D – Customer Support Assistant
 
-The methodology and results are documented in `reports/partB_neural_challenger.md`.
+I developed a customer support assistant that combines ticket classification, information retrieval, response generation and guardrails.
 
-The Stage 2 preprocessing used in the validation comparison was fitted on the complete training dataset, including validation rows. This limitation is disclosed in the report.
+The work includes:
 
-## Remaining Work
+- Zero-shot and few-shot ticket classification.
+- Prompt design and evaluation.
+- Building a retrieval index from the help-centre information.
+- Comparing retrieval approaches.
+- Generating answers using retrieved information.
+- Evaluating answers against a golden set.
+- Input and output guardrails.
+- Evaluating harmful content and failure cases.
 
-The following parts are not yet completed.
+The prompt files are stored in `prompts/`, guardrail implementations are in `guardrails/`, and shared support and retrieval code is in `src/`.
 
-### Part C – Customer Intelligence
+The evaluation outputs and summaries are stored in `reports/`.
 
-- Customer segmentation.
-- Anomaly detection.
-- Restaurant recommendation.
+## Part E – Serving and Responsible AI
 
-### Part D – Customer Support Assistant
+In the final part, I worked on making the trained models usable through an API and adding monitoring and responsible AI checks.
 
-- Ticket classification.
-- Information retrieval.
-- Retrieval-augmented generation and answer evaluation.
-- Guardrails and response validation.
+### API and deployment
 
-### Part E – Serving and Responsible AI
+I implemented a FastAPI application in `app/main.py` with endpoints for:
 
-- Model API and input validation.
-- Docker build and deployment.
-- API testing.
-- Monitoring and drift detection.
-- Latency evaluation.
-- Model documentation and responsible AI considerations.
+- API welcome and health checks.
+- Model information.
+- ETA prediction.
+- Cancellation-risk prediction.
+- Customer support queries.
 
-Some folders for these parts have already been created, but their implementation and required testing are still pending.
+I added request validation and checked that API predictions matched the saved offline pipelines.
+
+I also created a Dockerfile and verified the container health endpoint.
+
+### Monitoring and release gates
+
+The MLOps implementation includes:
+
+- Release gates for data quality, model performance and output validity.
+- Structured prediction logging.
+- Prediction and error counters.
+- Cancellation-risk monitoring.
+- Latency tracking.
+- Data drift checks using PSI and the Kolmogorov–Smirnov test.
+
+### Responsible AI
+
+I evaluated cancellation-risk performance across cities and documented fairness measures, including demographic parity difference, equal-opportunity difference and selection ratio.
+
+I also prepared:
+
+- Privacy classifications for generated data fields.
+- ETA and cancellation-risk model cards.
+- Model and implementation decision records.
+- A human-oversight policy for different cancellation-risk bands.
+
+The detailed results and verification evidence are available in `docs/verification_log.md` and `reports/partE_serving_and_responsible_ai.md`.
 
 ## Technologies Used
 
 - Python
-- Pandas
-- NumPy
-- Scikit-learn
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- Scikit-learn and Imbalanced-learn
 - XGBoost
 - PyTorch
-- Joblib
+- FastAPI and Pydantic
+- ChromaDB and Sentence Transformers
+- Docker
+- Git
 
 ## Setup
 
-Clone the repository:
+Run the following commands from the project root.
+
+### 1. Clone the repository
 
 ```bash
 git clone <repository-url>
 cd <repository-folder>
 ```
 
-Create and activate a virtual environment:
+### 2. Create and activate a virtual environment
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install the dependencies:
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Running the Scripts
+## Running the API
 
-Run commands from the project root with the virtual environment activated.
-
-Part A scripts:
+After installing the dependencies and ensuring the saved model files are present, start the API from the project root:
 
 ```bash
-PYTHONPATH=. python scripts/partA_clean_and_audit.py
-PYTHONPATH=. python scripts/partA_eda.py
-PYTHONPATH=. python scripts/partA_merge_analysis.py
-PYTHONPATH=. python scripts/partA_numpy_analysis.py
-PYTHONPATH=. python scripts/partA_hypothesis_testing.py
+uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-Part B scripts are available in the `scripts/` folder for ETA regression, cancellation-risk classification and neural-network experiments.
+The API will be available at:
 
-**Important:** The final ETA test evaluation has already been performed. Do not rerun `partB_eta_final_evaluation.py` after its results have been recorded.
+```text
+http://localhost:8000
+```
 
-## Reports and Experiment Tracking
+The health endpoint can be checked at:
 
-The `reports/` folder contains the data audit, EDA, hypothesis testing, ETA modelling, cancellation-risk and neural-network reports.
+```text
+http://localhost:8000/health
+```
 
-The `experiments/experiment_log.csv` file records the ETA experiments.
+## Verification
 
-The `models/` folder contains the saved ETA pipeline, cancellation pipeline, cancellation threshold and neural-network model files.
+The project includes verification scripts for the API and monitoring components:
+
+```bash
+PYTHONPATH=. python tests/api_checks.py
+```
+
+```bash
+PYTHONPATH=. python tests/monitoring_checks.py
+```
+
+The MLOps scripts can also be run from the project root:
+
+```bash
+PYTHONPATH=. python mlops/pipeline_gates.py
+PYTHONPATH=. python mlops/drift.py
+PYTHONPATH=. python mlops/fairness.py
+PYTHONPATH=. python mlops/model_card_metrics.py
+PYTHONPATH=. python mlops/oversight_bands.py
+```
+
+The verification log records the checks performed and their actual outputs.
+
+**Important:** The final ETA test evaluation has already been performed. I have kept its results as recorded and do not recommend rerunning the final evaluation simply as part of setup or verification.
+
+## Reports and Documentation
+
+The `reports/` folder contains the analysis, modelling and evaluation outputs from the five parts.
+
+The `docs/` folder contains the model cards, decision records, human-oversight policy and verification log.
+
+The `models/` folder contains the saved model pipelines, decision threshold and neural-network models.
+
+The `experiments/` folder contains the experiment log.
 
 ## Project Status
 
-| Part | Status |
+| Part | Work |
 |---|---|
-| Part A – Data Foundation | Completed |
-| Part B – Predictive Modelling | Implemented and evaluated |
-| Part C – Customer Intelligence | Pending |
-| Part D – Customer Support Assistant | Pending |
-| Part E – Serving and Responsible AI | Pending |
+| Part A | Data preparation and statistical analysis |
+| Part B | ETA and cancellation-risk modelling |
+| Part C | Customer intelligence and recommendations |
+| Part D | Customer support assistant and evaluation |
+| Part E | API serving, monitoring and responsible AI |
 
-This README will be updated as the remaining parts are implemented and tested.
+This repository contains the implementation, reports, saved models and documentation developed during the capstone.

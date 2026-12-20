@@ -1,0 +1,15 @@
+
+.git/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+logs/
+*.jsonl
+chroma_store/

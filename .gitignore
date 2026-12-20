@@ -1,20 +1,33 @@
+
+# Python cache
 __pycache__/
 *.py[cod]
 
+# Virtual environments
 .venv/
 venv/
 env/
 
+# Environment variables and secrets
 .env
-.DS_Store
-.vscode/
+.env.*
 
-*.pkl
-*.joblib
-*.h5
-*.keras
+# Jupyter checkpoints
+.ipynb_checkpoints/
 
-logs/
+# Local vector database
 chroma_store/
 
-*.log
+# Prediction logs
+logs/
+*.jsonl
+
+# Temporary files
+.DS_Store
+*.tmp
+*.bak
+
+# Test and coverage cache
+.pytest_cache/
+.coverage
+htmlcov/
