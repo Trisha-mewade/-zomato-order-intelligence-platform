@@ -1,15 +1,31 @@
-
+# Git
 .git/
+
+# Python virtual environments
 .venv/
 venv/
 env/
+
+# Python cache files
 __pycache__/
 *.py[cod]
+
+# Jupyter checkpoints
 .ipynb_checkpoints/
+
+# Test cache
 .pytest_cache/
-.DS_Store
+
+# Environment variables and secrets
 .env
 .env.*
+
+# Logs and generated files
 logs/
 *.jsonl
+
+# Local vector database
 chroma_store/
+
+# Operating system files
+.DS_Store

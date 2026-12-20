@@ -1,3 +1,106 @@
+# Part E — Serving, MLOps and Responsible AI
+
+## Task 1 — API Development and Model Serving
+
+The machine learning models developed in Part B were integrated into a FastAPI application in `app/main.py`. The purpose was to make the trained models accessible through API endpoints so that other applications could send order information and receive predictions.
+
+The API provides the following endpoints:
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | Returns a welcome message |
+| GET | `/health` | Checks whether the API is running |
+| GET | `/info` | Provides model information |
+| POST | `/predict/eta` | Predicts delivery time |
+| POST | `/predict/cancel-risk` | Predicts cancellation probability |
+| POST | `/support/ask` | Handles customer support questions |
+
+The saved ETA and cancellation-risk pipelines are loaded during application startup rather than being loaded for every request. This avoids unnecessary repeated loading.
+
+Pydantic models are used to validate incoming requests. For example, an order with zero items or an unsupported weather value is rejected with an HTTP 422 response.
+
+An important part of the implementation was maintaining consistency between model training and API predictions. The saved pipelines already contain the `build_features` transformation as their first step. The API uses these same saved pipelines instead of independently recreating the feature engineering process. This helps prevent differences between offline predictions and predictions made through the API.
+
+The support endpoint also connects the Part D support assistant components, including the input guard, retrieval process, threshold guard and output guard.
+
+**Outcome:** The API implementation was tested using valid and invalid requests. Predictions from the API matched the offline pipeline predictions for five test rows within a tolerance of `1e-9`. Invalid inputs were rejected, and a prompt-injection attempt was refused. Detailed test evidence is recorded in `docs/verification_log.md`.
+
+## Task 2 — Packaging and Docker
+
+The application was prepared for deployment by adding the required packaging and configuration files.
+
+The following files support this process:
+
+- `requirements.txt` contains pinned dependency versions.
+- `.gitignore` excludes local environments, generated files, Chroma storage and prediction logs.
+- `.dockerignore` excludes unnecessary files from the Docker build context.
+- `Dockerfile` defines the application environment and startup process.
+
+The Docker image uses `python:3.10-slim` as its base image. Dependencies are installed before the project source code is copied, allowing Docker to reuse the dependency layer when the source code changes.
+
+The CPU-only PyTorch package index was used to avoid installing unnecessary CUDA-related dependencies in the Linux image. The container starts the FastAPI application through Uvicorn on port 8000.
+
+**Outcome:** The Docker image was built successfully, the container was started, and the `/health` endpoint returned `{"status": "ok"}`. The build and deployment evidence is available in `docs/verification_log.md`.
+
+## Task 3 — Model Release Gates
+
+Before allowing the saved models to be used, release checks were implemented in `mlops/pipeline_gates.py`.
+
+The purpose of these checks is to identify problems in the data, model performance or prediction outputs before a model is accepted for release.
+
+Three types of checks were implemented:
+
+1. **Data quality gate:** Checks the training data, target values, feature count, constant features and missing values after preprocessing.
+2. **Model performance gate:** Checks whether the ETA model improves over its baseline and whether the cancellation model meets its minimum PR-AUC requirement.
+3. **Output validity gate:** Checks whether ETA predictions are positive and cancellation predictions contain valid binary labels.
+
+The gates were tested in two situations. First, the normal release check was executed using the saved models and existing evaluation results. Second, a deliberate failure was introduced by making the `items` feature constant in an in-memory copy of the ETA feature data.
+
+The failure simulation was designed to check whether the data-quality gate could detect an unsuitable input feature. It did not modify the original training data or saved model files.
+
+**Outcome:** All three gates passed during the normal run. The deliberate failure was detected by the data-quality gate, causing the overall release check to fail. This demonstrated that the release process could identify at least one type of data-quality problem before release.
+
+Detailed gate results are recorded in `docs/verification_log.md`.
+
+## Task 4 — Structured Logging and Monitoring
+
+After making the API available, structured logging and monitoring were added to observe its behaviour during prediction requests.
+
+The implementation is mainly handled through:
+
+- `mlops/monitoring.py` — calculates monitoring metrics.
+- `app/main.py` — records prediction information.
+- `tests/monitoring_checks.py` — checks the monitoring implementation.
+
+The API records structured prediction logs in JSON Lines format. Each log entry contains:
+
+- UTC timestamp
+- Model version
+- API endpoint
+- Prediction result
+- Confidence value
+- Prediction latency in milliseconds
+
+Raw request bodies and personal information are not included in the prediction logs. For cancellation predictions, confidence is calculated as `max(p, 1-p)`. ETA regression does not produce a confidence score, so its confidence field is recorded as `null`.
+
+Monitoring covers the ETA and cancellation-risk prediction endpoints. It tracks the number of predictions, errors, cancellation flag share and prediction latency distribution.
+
+The monitoring implementation was tested using 200 simulated requests: 100 ETA requests and 100 cancellation-risk requests.
+
+**Outcome:** All 200 requests completed successfully, with no errors. The measured latency values were:
+
+| Metric | Result |
+|---|---:|
+| P50 latency | 4.4957 ms |
+| P95 latency | 5.6785 ms |
+| P99 latency | 7.5963 ms |
+| Successful requests | 200 |
+| Errors | 0 |
+
+The logs were also checked to ensure that the expected fields were present and that raw request information and personal data were not recorded.
+
+The detailed monitoring results and sample log entries are available in `docs/verification_log.md`.
+
 ## Task 5 — Data Drift Detection
 
 ### Objective
@@ -231,3 +334,175 @@ In a production system, I would use the following policy:
 #### Conclusion
 
 The original datasets contain synthetic record identifiers and several quasi-identifying fields, particularly customer behaviour, city, timestamps, transaction values, and free-text support content. Although the project uses synthetic data, these fields should not automatically be considered anonymous. A production system should apply pseudonymisation, access controls, and masking before using personal or support data for analytics and model training.
+
+## Task 6(iii) — Model Cards and Decision Records
+
+### Model Cards
+
+The project maintains separate model cards for the ETA prediction model and the cancellation-risk model. They document each model's intended use, training data, features, performance, limitations, ethical considerations and monitoring requirements.
+
+**ETA Prediction Model**
+
+The ETA model uses Lasso Regression with `alpha=0.01`. It was trained on 9,568 rows and evaluated on 2,392 test rows. The model predicts delivery time in minutes.
+
+Its test performance was:
+
+| Metric | Test result |
+|---|---:|
+| RMSE | 6.1110 minutes |
+| MAE | 4.6530 minutes |
+| R² | 0.8283 |
+
+The baseline RMSE was 14.7496 minutes, so the final model reduced RMSE by 58.57%.
+
+Performance was not identical across all groups. Pune had the highest city-wise RMSE (6.6929), while the missing-weather group had the highest weather-wise RMSE (6.7685). The missing-weather group contained only 46 orders, so its results require cautious interpretation.
+
+The model is intended to provide delivery-time estimates and support operational planning. Its predictions are not guaranteed delivery times. Since it was trained on synthetic data, it requires validation on representative real-world data before production use.
+
+**Order Cancellation-Risk Model**
+
+The cancellation model uses Logistic Regression and predicts the probability that an order will be cancelled. It was trained on 9,568 rows and evaluated on 2,392 test rows. The selected decision threshold is `0.11`.
+
+Its test performance was:
+
+| Metric | Test result |
+|---|---:|
+| Positive cancellation rate | 0.0656 |
+| PR-AUC | 0.2508 |
+| Precision at threshold 0.11 | 0.2042 |
+| Recall at threshold 0.11 | 0.4904 |
+
+The model identifies potentially at-risk orders for support prioritisation. At the selected threshold, it identifies approximately 49.04% of actual cancellations, with a precision of approximately 20.42%.
+
+Performance varies across cities and weather groups. Bengaluru had the lowest city-wise recall (0.3636), while Mumbai had the highest (0.6207). Some groups have very few positive cases, making their metrics unstable.
+
+The model should not automatically cancel orders or penalise customers. Its predictions are estimates, and the threshold depends on the assumed costs of false negatives and false positives.
+
+Both model cards document that the models use synthetic data, require ongoing monitoring and should not be used beyond their intended purposes.
+
+### Decision Records
+
+The project maintains five decision records to document important modelling and implementation choices.
+
+1. **ETA model selection:** Lasso Regression with `alpha=0.01` was selected because its test RMSE of 6.1110 minutes was lower than the baseline RMSE of 14.7496 minutes.
+
+2. **Cancellation model and threshold:** Logistic Regression was selected with a threshold of `0.11`. The threshold was based on the out-of-fold cost evaluation, using an assumed false-negative cost of INR 120 and false-positive cost of INR 15. The estimated cost was INR 6,161.16 per 1,000 orders.
+
+3. **Feature engineering inside saved pipelines:** The shared `build_features()` function was embedded in both saved pipelines. This keeps feature processing consistent between offline evaluation and API predictions. Five test rows were checked, and both ETA and cancellation predictions matched within a tolerance of `1e-9`.
+
+4. **Human oversight for cancellation-risk actions:** Risk predictions are used to prioritise support, not to make automatic decisions. Human review is required before consequential action because the model can produce false positives and false negatives.
+
+5. **Privacy-conscious prediction logging:** Logs store technical metadata and prediction results without raw request bodies or customer identifiers. Access to logs should still be restricted because timestamps and prediction results may reveal operational information.
+
+These records explain the reasoning behind the project's model selection, serving design, threshold choice, human oversight and logging approach.
+
+## Task 6(iv) — Risk Register and Human Oversight Policy
+
+### Risk Register
+
+The project maintains a risk register covering model reliability, data quality, fairness, privacy and deployment risks.
+
+| Identified risk | Possible impact | Mitigation |
+|---|---|---|
+| Synthetic training data may not represent real delivery conditions. | Model performance may decrease in production. | Validate using representative real-world data before deployment. |
+| Data drift in order features or weather categories. | Predictions may become less reliable over time. | Monitor PSI and KS statistics and investigate significant drift. |
+| False positive cancellation predictions. | Unnecessary customer contact and additional support workload. | Use proportionate risk-based actions and monitor precision. |
+| False negative cancellation predictions. | At-risk orders may not receive timely assistance. | Monitor recall and review missed cancellations. |
+| Different performance across cities. | Some city groups may receive less reliable predictions or more high-risk flags. | Monitor city-wise metrics and investigate differences. |
+| Missing or incorrect input values. | Prediction quality may decrease. | Validate incoming requests and monitor missing-value patterns. |
+| Exposure of identifiers or sensitive support text. | Customer privacy may be affected. | Minimise stored personal data, pseudonymise identifiers and restrict access. |
+| Model or dependency version changes. | Predictions may change or saved models may fail to load. | Pin dependencies and verify the API and model pipelines before release. |
+
+The risk register should be reviewed when new training data becomes available, model performance or data distributions change, business costs change, new model versions are introduced, or privacy and operational requirements change.
+
+### Human Oversight Policy
+
+The cancellation-risk model uses three risk bands based on the predicted cancellation probability. The selected classification threshold is `0.11`, and `0.50` is used as the upper boundary for the high-risk band.
+
+| Risk band | Predicted probability | Recommended action | Test orders | Expected orders per 1,000 |
+|---|---|---|---:|---:|
+| Low | Below 0.11 | No proactive action | 2,015 | 842.39 |
+| Medium | 0.11 to below 0.50 | Send a proactive confirmation message | 367 | 153.43 |
+| High | 0.50 or above | Request a human support call | 10 | 4.18 |
+| **Total** | | | **2,392** | **1,000.00** |
+
+These volumes come from the saved cancellation pipeline's predictions on the test dataset. The expected volumes per 1,000 orders are scaled using the observed test-set distribution.
+
+**Observed test results by risk band**
+
+| Risk band | Actual cancellations | Actual non-cancellations | Total orders |
+|---|---:|---:|---:|
+| Low | 80 | 1,935 | 2,015 |
+| Medium | 70 | 297 | 367 |
+| High | 7 | 3 | 10 |
+| **Total** | **157** | **2,235** | **2,392** |
+
+The low-risk group still contains 80 actual cancellations. Therefore, a low predicted probability does not guarantee that an order will be completed. The high-risk group contains only 10 orders, so its observed cancellation rate should not be treated as a stable estimate of future performance.
+
+**Cost implications**
+
+The project assumes a false-negative cost of INR 120 and a false-positive cost of INR 15.
+
+| Risk band | Relevant model errors | Error cost on test data |
+|---|---|---:|
+| Low | 80 missed cancellations (false negatives) | INR 9,600 |
+| Medium | 297 non-cancelled orders flagged (false positives) | INR 4,455 |
+| High | 3 non-cancelled orders flagged (false positives) | INR 45 |
+| **Total** | **80 false negatives and 300 false positives** | **INR 14,100** |
+
+These figures represent model error costs under the project's assumptions. They are not measured intervention costs. The project does not assign a monetary value to confirmation messages or human support calls because those operational costs were not available.
+
+**Human review requirements**
+
+- A high-risk prediction must lead to a support review, not automatic order cancellation.
+- Support staff should verify the order situation before taking action.
+- Customers must not be penalised only because the model assigns a high cancellation probability.
+- Support staff must be able to override the model's suggested action.
+- Risk-band volumes, false positives and missed cancellations should be monitored over time.
+
+The policy has limitations. The test dataset is synthetic, only 10 orders fall into the high-risk band, and intervention costs are not included in the model error-cost calculations. The risk bands and actions should be reviewed when new evaluation data becomes available, the cancellation threshold changes, or business cost assumptions change.
+
+The purpose of this policy is to support human decision-making rather than replace it.
+
+## Task 7 — Version Control and GitHub Submission
+
+### 1. Repository Verification
+
+The project was maintained in a Git repository on the `main` branch. Before the final submission, the repository status, tracked files and commit history were checked.
+
+The verification included:
+- Checking the current branch and working-tree status.
+- Reviewing tracked project files.
+- Confirming that local environment files and generated runtime data were excluded from version control.
+- Checking the remote repository configuration and synchronising with the remote branch.
+
+### 2. Excluding Local and Sensitive Files
+
+The `.gitignore` configuration was checked to ensure that local-only files were not included in the GitHub submission.
+
+The following paths were excluded:
+- `.venv/` — local Python virtual environment.
+- `.env` — environment configuration that may contain sensitive values.
+- `__pycache__/` — generated Python cache files.
+- `chroma_store/` — locally generated vector database.
+- `logs/predictions.jsonl` — generated prediction logs.
+
+This helps keep the repository focused on project source files, required data, saved models, reports and documentation.
+
+### 3. Commit and Push Verification
+
+The final version-control work was recorded in the commit:
+
+- **Commit:** `f817820`
+- **Message:** `Add Task 7 version control verification`
+- **Branch:** `main`
+
+The commit was successfully pushed to the remote GitHub repository. The push output confirmed that the remote `main` branch was updated from `43773e7` to `f817820`.
+
+### 4. Final Verification
+
+The version-control checks confirmed that the required project files were tracked, local-only files were excluded, and the final Task 7 verification changes were successfully pushed to GitHub.
+
+Detailed commands and execution evidence are available in `docs/verification_log.md`.
+
+**Result:** Task 7 version-control verification completed and the changes were pushed successfully to the remote repository.
