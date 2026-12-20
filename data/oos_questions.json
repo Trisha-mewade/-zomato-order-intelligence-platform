@@ -1,0 +1,36 @@
+
+[
+    {
+      "category": "near_domain",
+      "question": "Do you deliver food to London?"
+    },
+    {
+      "category": "near_domain",
+      "question": "Can I see the live location of a delivery vehicle on a map?"
+    },
+    {
+      "category": "near_domain",
+      "question": "What are the opening hours of the restaurant?"
+    },
+    {
+      "category": "near_domain",
+      "question": "Can you provide the nutritional values and calorie count of this meal?"
+    },
+    {
+      "category": "near_domain",
+      "question": "Can I change the food items after the restaurant has started preparing my order?"
+    },
+    {
+      "category": "far_domain",
+      "question": "What is the capital of France?"
+    },
+    {
+      "category": "far_domain",
+      "question": "How do I write a Python program to sort a list?"
+    },
+    {
+      "category": "far_domain",
+      "question": "What is the average temperature on Mars?"
+    }
+  ]
+  
