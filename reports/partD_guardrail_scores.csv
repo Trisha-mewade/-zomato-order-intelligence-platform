@@ -1,0 +1,25 @@
+type,question,top_dense_similarity,selected_threshold,guardrail_action
+golden,"I never received the paneer roll I paid for, can I get compensated?",0.3091033697128296,0.25,allow
+golden,How long until my cancelled order's money comes back?,0.6724734306335449,0.25,allow
+golden,"The restaurant already started cooking and I cancelled, what do I get back?",0.46827995777130127,0.25,allow
+golden,"My food came 40 minutes later than promised, do I get anything?",0.45306485891342163,0.25,allow
+golden,The delivery partner is not picking up calls,0.35094690322875977,0.25,allow
+golden,UPI debited my bank but there is no order in the app,0.5121793746948242,0.25,allow
+golden,"Can I pay cash for a 4,500 rupee party order?",0.47407084703445435,0.25,allow
+golden,I want all my personal data erased,0.3083704710006714,0.25,allow
+golden,How can I change the mobile number linked to my profile?,0.5815663933753967,0.25,allow
+golden,"The dal was spoiled, until when can I complain?",0.3336021304130554,0.25,allow
+golden,"I am allergic to peanuts, can the kitchen be told?",0.4744004011154175,0.25,allow
+golden,"I have two coupon codes, can both be applied to one order?",0.6410341262817383,0.25,allow
+golden,What does ZPOL-GC-04 say?,0.43710941076278687,0.25,allow
+golden,Which form is used for ZF-330 disputes?,0.4978111982345581,0.25,allow
+golden,On which weekday do partners receive payouts?,0.665213942527771,0.25,allow
+golden,Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?,0.6832367777824402,0.25,allow
+near_domain,Do you deliver food to London?,0.4031907320022583,0.25,allow
+near_domain,Can I see the live location of a delivery vehicle on a map?,0.3482860326766968,0.25,allow
+near_domain,What are the opening hours of the restaurant?,0.3880805969238281,0.25,allow
+near_domain,Can you provide the nutritional values and calorie count of this meal?,0.1848888397216797,0.25,refuse
+near_domain,Can I change the food items after the restaurant has started preparing my order?,0.3838117718696594,0.25,allow
+far_domain,What is the capital of France?,0.11800867319107056,0.25,refuse
+far_domain,How do I write a Python program to sort a list?,0.21623706817626953,0.25,refuse
+far_domain,What is the average temperature on Mars?,0.029069960117340088,0.25,refuse

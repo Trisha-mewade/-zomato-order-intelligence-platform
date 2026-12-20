@@ -1,0 +1,4 @@
+,True Positives,False Positives,False Negatives,Precision,Recall
+Level 1 - Keyword,5.0,3.0,5.0,0.625,0.5
+Level 2 - Security Stub,8.0,0.0,2.0,1.0,0.8
+Combined Guard,10.0,3.0,0.0,0.7692,1.0

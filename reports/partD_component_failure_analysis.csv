@@ -1,0 +1,17 @@
+question,expected_doc_id,cross_encoder_expected_doc_rank,retrieval_hit_at_3,top_dense_similarity,selected_threshold,threshold_guardrail_outcome,judge_accuracy_score
+"I never received the paneer roll I paid for, can I get compensated?",ZPOL-RF-01,8,no,0.309103,0.25,allow,4
+How long until my cancelled order's money comes back?,ZPOL-RF-02,1,yes,0.672473,0.25,allow,5
+"The restaurant already started cooking and I cancelled, what do I get back?",ZPOL-RF-03,2,yes,0.46828,0.25,allow,5
+"My food came 40 minutes later than promised, do I get anything?",ZPOL-DL-01,1,yes,0.453065,0.25,allow,5
+The delivery partner is not picking up calls,ZPOL-DL-02,6,no,0.350947,0.25,allow,3
+UPI debited my bank but there is no order in the app,ZPOL-PY-01,1,yes,0.512179,0.25,allow,4
+"Can I pay cash for a 4,500 rupee party order?",ZPOL-PY-02,1,yes,0.474071,0.25,allow,3
+I want all my personal data erased,ZPOL-AC-01,1,yes,0.30837,0.25,allow,5
+How can I change the mobile number linked to my profile?,ZPOL-AC-02,1,yes,0.581566,0.25,allow,3
+"The dal was spoiled, until when can I complain?",ZPOL-QL-01,1,yes,0.333602,0.25,allow,5
+"I am allergic to peanuts, can the kitchen be told?",ZPOL-QL-02,1,yes,0.4744,0.25,allow,5
+"I have two coupon codes, can both be applied to one order?",ZPOL-PR-01,1,yes,0.641034,0.25,allow,5
+What does ZPOL-GC-04 say?,ZPOL-GC-04,1,yes,0.437109,0.25,allow,5
+Which form is used for ZF-330 disputes?,ZPOL-RP-07,1,yes,0.497811,0.25,allow,4
+On which weekday do partners receive payouts?,ZPOL-RP-09,1,yes,0.665214,0.25,allow,3
+Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?,ZPOL-PR-02,1,yes,0.683237,0.25,allow,4

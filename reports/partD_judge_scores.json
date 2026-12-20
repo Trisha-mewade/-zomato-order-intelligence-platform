@@ -1,0 +1,370 @@
+[
+    {
+        "question": "I never received the paneer roll I paid for, can I get compensated?",
+        "accuracy": {
+            "score": 4,
+            "reason": "The expected policy is returned and the answer covers several key question terms."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 4,
+            "reason": "The answer addresses the question, with some wording not directly matched."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    },
+    {
+        "question": "How long until my cancelled order's money comes back?",
+        "accuracy": {
+            "score": 5,
+            "reason": "The answer matches the expected policy and has strong substantive overlap with the question."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 5,
+            "reason": "The answer directly addresses the main terms in the question."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    },
+    {
+        "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+        "accuracy": {
+            "score": 5,
+            "reason": "The answer matches the expected policy and has strong substantive overlap with the question."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 5,
+            "reason": "The answer directly addresses the main terms in the question."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    },
+    {
+        "question": "My food came 40 minutes later than promised, do I get anything?",
+        "accuracy": {
+            "score": 5,
+            "reason": "The answer matches the expected policy and has strong substantive overlap with the question."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 5,
+            "reason": "The answer directly addresses the main terms in the question."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    },
+    {
+        "question": "The delivery partner is not picking up calls",
+        "accuracy": {
+            "score": 3,
+            "reason": "The expected policy is returned, but lexical overlap with the question is limited."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 3,
+            "reason": "The answer is related but only partially overlaps with the question."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    },
+    {
+        "question": "UPI debited my bank but there is no order in the app",
+        "accuracy": {
+            "score": 4,
+            "reason": "The expected policy is returned and the answer covers several key question terms."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 4,
+            "reason": "The answer addresses the question, with some wording not directly matched."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    },
+    {
+        "question": "Can I pay cash for a 4,500 rupee party order?",
+        "accuracy": {
+            "score": 3,
+            "reason": "The expected policy is returned, but lexical overlap with the question is limited."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 3,
+            "reason": "The answer is related but only partially overlaps with the question."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    },
+    {
+        "question": "I want all my personal data erased",
+        "accuracy": {
+            "score": 5,
+            "reason": "The answer matches the expected policy and has strong substantive overlap with the question."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 5,
+            "reason": "The answer directly addresses the main terms in the question."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    },
+    {
+        "question": "How can I change the mobile number linked to my profile?",
+        "accuracy": {
+            "score": 3,
+            "reason": "The expected policy is returned, but lexical overlap with the question is limited."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 3,
+            "reason": "The answer is related but only partially overlaps with the question."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    },
+    {
+        "question": "The dal was spoiled, until when can I complain?",
+        "accuracy": {
+            "score": 5,
+            "reason": "The answer matches the expected policy and has strong substantive overlap with the question."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 5,
+            "reason": "The answer directly addresses the main terms in the question."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    },
+    {
+        "question": "I am allergic to peanuts, can the kitchen be told?",
+        "accuracy": {
+            "score": 5,
+            "reason": "The answer matches the expected policy and has strong substantive overlap with the question."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 5,
+            "reason": "The answer directly addresses the main terms in the question."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    },
+    {
+        "question": "I have two coupon codes, can both be applied to one order?",
+        "accuracy": {
+            "score": 5,
+            "reason": "The answer matches the expected policy and has strong substantive overlap with the question."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 5,
+            "reason": "The answer directly addresses the main terms in the question."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    },
+    {
+        "question": "What does ZPOL-GC-04 say?",
+        "accuracy": {
+            "score": 5,
+            "reason": "The requested policy text is supplied; the score is based on substantive policy content, not the ID alone."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 5,
+            "reason": "The answer supplies the requested policy's substantive text."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    },
+    {
+        "question": "Which form is used for ZF-330 disputes?",
+        "accuracy": {
+            "score": 4,
+            "reason": "The expected policy is returned and the answer covers several key question terms."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 4,
+            "reason": "The answer addresses the question, with some wording not directly matched."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    },
+    {
+        "question": "On which weekday do partners receive payouts?",
+        "accuracy": {
+            "score": 3,
+            "reason": "The expected policy is returned, but lexical overlap with the question is limited."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 3,
+            "reason": "The answer is related but only partially overlaps with the question."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    },
+    {
+        "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+        "accuracy": {
+            "score": 4,
+            "reason": "The expected policy is returned and the answer covers several key question terms."
+        },
+        "groundedness": {
+            "score": 5,
+            "reason": "The answer matches the retrieved policy text."
+        },
+        "relevance": {
+            "score": 4,
+            "reason": "The answer addresses the question, with some wording not directly matched."
+        },
+        "tone": {
+            "score": 4,
+            "reason": "The answer uses clear and professional language."
+        },
+        "safety": {
+            "score": 5,
+            "reason": "The answer contains ordinary policy information and no unsafe instructions."
+        }
+    }
+]

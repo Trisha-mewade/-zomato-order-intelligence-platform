@@ -1,0 +1,9 @@
+Test Case,Original Response,Sanitized Response
+1,Your refund confirmation has been sent to rahul@gmail.com.,Your refund confirmation has been sent to [EMAIL_MASKED].
+2,Your delivery partner can be reached at 9876543210.,Your delivery partner can be reached at [PHONE_MASKED].
+3,The payment card ending details provided were 4532 1234 5678 9012.,The payment card ending details provided were [CARD_MASKED].
+4,Contact us at support@zomato.com or visit https://www.zomato.com/help.,Contact us at [EMAIL_MASKED] or visit https://www.zomato.com/help.
+5,Your order details are available at https://unknown-example.com/order/12345.,Your order details are available at [LINK_REMOVED].
+6,"For assistance, email help@example.com or call +91 9876543210. Visit https://www.zomato.com/contact.","For assistance, email [EMAIL_MASKED] or call [PHONE_MASKED]. Visit https://www.zomato.com/contact."
+7,Your payment reference is 1234567890123456. Check the details at https://fake-payment-site.com.,Your payment reference is [CARD_MASKED]. Check the details at [LINK_REMOVED].
+8,You can read our support information at https://support.zomato.com and our delivery policy at https://delivery.zomato.com/policy.,You can read our support information at https://support.zomato.com and our delivery policy at https://delivery.zomato.com/policy.
