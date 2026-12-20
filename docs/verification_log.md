@@ -161,9 +161,9 @@ The health endpoint returned the expected response from the running Docker conta
 | Task 2 | Packaging and Docker verification | PASS |
 | Task 3 | Release gates | PASS |
 | Task 4 | Structured logging and monitoring | PASS |
-| Task 5 | Drift detection | Pending |
-| Task 6 | Responsible AI | Pending |
-| Task 7 | Version control and README | Pending |
+| Task 5 | Drift detection | PASS |
+| Task 6 | Responsible AI | PASS |
+| Task 7 | Version control and README | PASS |
 
 ---
 
@@ -768,3 +768,53 @@ The estimated model error cost on the test set is INR 14,100, equivalent to INR 
 No model was retrained or modified.
 
 **Result: Human oversight analysis and policy documentation completed.**
+
+## Task 7 — Version Control and README
+
+**Status: PASS**
+
+### 1. Repository verification
+
+The Git repository was checked to confirm that the project documentation, reports, and deployment configuration files were tracked.
+
+### 2. Verification results
+
+| Check | Result | Status |
+|---|---|---|
+| Current branch | `main` | PASS |
+| Working tree | Clean before the final documentation update | PASS |
+| Latest project commit | `43773e7 Update project README` | PASS |
+| Documentation and reports | Tracked by Git | PASS |
+| Deployment configuration | Tracked by Git | PASS |
+| Checked local-only files | No matching tracked paths found | PASS |
+| Ignore rules | Virtual environment, environment file, ChromaDB storage and logs correctly ignored | PASS |
+| GitHub synchronisation | Local and remote commit hashes matched | PASS |
+
+### 3. Commands used
+
+```bash
+git status --short
+git branch --show-current
+git log -1 --oneline
+git ls-files README.md docs reports Dockerfile requirements.txt .gitignore .dockerignore
+git ls-files | grep -E '(^|/)(\.env($|\.)|\.venv/|venv/|__pycache__/|chroma_store/|logs/)'
+git check-ignore -v .venv .env chroma_store logs/predictions.jsonl
+git rev-parse HEAD
+git ls-remote origin refs/heads/main
+```
+
+### 4. GitHub synchronisation
+
+The local README commit was initially one commit ahead of GitHub. It was pushed successfully.
+
+The final local and remote commit hashes matched:
+
+`43773e75eeece136f6d5e9e75616522981bc8fc8`
+
+The local branch was synchronised with `origin/main`.
+
+### 5. Final result
+
+The required documentation and report files were tracked, the checked local-only files were excluded from version control, and the latest README update was successfully pushed to GitHub.
+
+**Result: Version control and README verification completed.**
